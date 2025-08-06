@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"> <!-- чтобы все выглядело норм -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Тоже надо -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- чтобы страница отображалась нормально -->
+    <title>MyHotelAndRestoran</title> 
+
+    <!-- подключение font awesome для значков -->
+    <script src="https://kit.fontawesome.com/4aadb55bdf.js" crossorigin="anonymous"></script>
+
+    <!-- отложенная загрузка библиотеки jQuery -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style_Contact.css">
+</head>
+<body>
+
+    <div id="GlobalPage">
+        <!-- шапка сайта -->
+        <%- include('blocks/header') -%>
+
+
+
+
+<!-- Основной блок -->
+
+
+        <div class="Maincontact">
+            <h1> Наши контакты </h1>
+
+            <div class ="contactitem">
+                <img src="img/welcome_cont_1.jpg" alt="Картинка отеля">
+                
+                <div class ="textitem">
+                    <h2> Контакты отеля Katu and Arev</h2>
+                    <p class = "infoinitem">
+                        Основной номер: <a href="tel:+79895130729">
+                            +7 989-513-07-29
+                        </a> <br>
+                        Бронирование: <a href="tel:+79081851807">
+                            +7 908-185-18-07                        
+                        </a> <br>
+                        Электронная почта: 
+                        <br> 
+                        <a href = "mailto: contact@KatuAndArevRest.com">
+                            contact@KatuAndArevHotel.com
+                        </a>
+                        <br>
+                        Для бронирования:
+                        <br>
+                        <a href = "mailto: sales@KatuAndArevRest.com">
+                            sales@KatuAndArevHotel.com
+                        </a>
+                        <br>
+
+
+                    </p>
+                    
+                </div>
+
+            </div>
+
+            <div class ="contactitem">
+                <img src="img/welcome_cont_3.jpg" alt="Картинка ресторана">
+                <div class ="textitem">
+                    <h2> Контакты ресторана Katu and Arev</h2>
+                    <p class = "infoinitem">
+                        Основной номер: <a href="tel:+79895130729">
+                            +7 989-513-07-29
+                        </a> <br>
+                        Бронирование: <a href="tel:+79081851807">
+                            +7 908-185-18-07                        
+                        </a> <br>
+                        Электронная почта: 
+                        <br> 
+                        <a href = "mailto: contact@KatuAndArevHotel.com">
+                            contact@KatuAndArevHotel.com
+                        </a>
+                        <br>
+                        Для бронирования:
+                        <br>
+                        <a href = "mailto: sales@KatuAndArevHotel.com">
+                            sales@KatuAndArevHotel.com
+                        </a>
+                        <br>
+                    
+                    </p>
+                    
+                </div>
+            </div>
+            
+        </div>
+
+
+        <!-- футер -->
+
+        <%- include('blocks/footer') -%>
+
+       
+    </div>
+ 
+    
+
+
+    <!-- Для меню -->
+
+    <script>
+        // Навигационное меню при работе с 
+        document.addEventListener("DOMContentLoaded", () => {
+            const button = document.getElementById("active");
+            const nav = document.getElementById("NavMenu");
+
+            button.addEventListener("change", () => {
+                toggleTwoClasses(nav, "is-visible", "is-hidden", 500);
+            });
+            });
+
+            function toggleTwoClasses(element, first, second, timeOfAnimation) {
+            if (!element.classList.contains(first)) {
+                element.classList.add(first);
+                element.classList.remove(second);
+            } else {
+                element.classList.add(second);
+                window.setTimeout(function() {
+                element.classList.remove(first);
+                }, timeOfAnimation);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // код, зависящий от jQuery
+            if (window.jQuery) {
+                var verJquery = jQuery.fn.jquery;
+            }
+
+
+            $(document).ready(function() {
+                $(window).scroll(function() {    
+                    var scroll = $(window).scrollTop();
+
+                    if (scroll >= 20) {
+                    $("#Header").addClass("scrolled");
+
+                    $("#HeadPage").addClass("scrolled");
+                    $("#NavMenu").addClass("scrolled");
+
+                    } else {
+                    $("#Header").removeClass("scrolled");
+                    $("#HeadPage").removeClass("scrolled");
+                    $("#NavMenu").removeClass("scrolled");
+                    }
+                });
+            });
+
+            // подстановка текущего года в footer
+            $(".js-year").each(function() {
+                "use strict";
+                var date = new Date();
+                $(this).text(date.getFullYear());
+            });
+
+        });
+
+    </script>
+    <script>
+        AOS.init({
+            duration: 2200
+        });
+    </script>
+
+</body>
+</html>
+

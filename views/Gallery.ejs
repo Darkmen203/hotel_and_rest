@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <!-- отложенная загрузка библиотеки jQuery -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+   
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- install gallery  css -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet" />  
+
+    <!-- подключение font awesome для значков -->
+    <script src="https://kit.fontawesome.com/4aadb55bdf.js" crossorigin="anonymous"></script>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyHotelAndRestorant</title>
+
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style_gallery.css">
+</head>
+<body>
+    <div id="GlobalPage">
+        <!-- шапка сайта -->
+        <%- include('blocks/header') -%>
+
+        <div class="main_block">
+            <h1>Галерея Katu & Arev Hotel-Restaurant</h1>
+            <section class="HotelGallery">
+                <h2>Отель</h2>
+                <a href="img/gallery_page/BildingsOutSide.jpg" data-lightbox="HotelGallery" data-title="Здание снаружи">
+                    <div class="galleryFoto" data-bg="img/gallery_page/BildingsOutSide.jpg">
+                        <img src="img/gallery_page/BildingsOutSide.jpg" alt="Здание снаружи">
+                    </div>
+                </a>
+                <a href="img/gallery_page/welcome_cont_1.jpg" data-lightbox="HotelGallery" data-title="Главный холл">
+                    <div class="galleryFoto" data-bg="img/gallery_page/welcome_cont_1.jpg">
+                        <img src="img/gallery_page/welcome_cont_1.jpg" alt="Главный холл">
+                    </div>
+                </a>
+                <a href="img/gallery_page/welcome_cont_2.jpg" data-lightbox="HotelGallery" data-title="Коридор">
+                    <div class="galleryFoto" data-bg="img/gallery_page/welcome_cont_2.jpg">
+                        <img src="img/gallery_page/welcome_cont_2.jpg" alt="Коридор">
+                    </div>
+                    
+                </a>
+                <a href="img/gallery_page/brand_story.jpg" data-lightbox="HotelGallery" data-title="Здание сбоку">
+                    <div class="galleryFoto" data-bg="img/gallery_page/brand_story.jpg">
+                        <img src="img/gallery_page/brand_story.jpg" alt="Здание сбоку">
+                    </div>
+                    
+                </a>
+                <a href="img/gallery_page/welcome_cont_3.jpg" data-lightbox="HotelGallery" data-title="Лифт">
+                    <div class="galleryFoto" data-bg="img/gallery_page/welcome_cont_3.jpg">
+                        <img src="img/gallery_page/welcome_cont_3.jpg" alt="Лифт">
+                    </div>
+                    
+                </a>
+            </section>
+    
+            <section class="RestGallery">
+                <h2>Ресторан</h2>
+                <a href="img/gallery_page/eat.jpg" data-lightbox="HotelGallery" data-title="Еда">
+                    <div class="galleryFoto" data-bg="img/gallery_page/eat.jpg">
+                        <img src="img/gallery_page/eat.jpg" alt="Еда">
+                    </div>
+                </a>
+                <a href="img/gallery_page/welcome_cont_3.jpg" data-lightbox="HotelGallery" data-title="Столик ресторана">
+                    <div class="galleryFoto" data-bg="img/gallery_page/welcome_cont_3.jpg">
+                        <img src="img/gallery_page/welcome_cont_3.jpg" alt="Столик ресторана">
+                    </div>
+                </a>
+            </section>
+    
+            <section class="SPAGallery">
+                <h2>СПА</h2>
+                <a href="img/gallery_page/waterpool.jpg" data-lightbox="HotelGallery" data-title="Бассейн">
+                    <div class="galleryFoto" data-bg="img/gallery_page/waterpool.jpg">
+                        <img src="img/gallery_page/waterpool.jpg" alt="Бассейн">
+                    </div>
+                </a>
+                <a href="img/gallery_page/jacuzzi.jpg" data-lightbox="HotelGallery" data-title="Джакузи">
+                    <div class="galleryFoto" data-bg="img/gallery_page/jacuzzi.jpg">
+                        <img src="img/gallery_page/jacuzzi.jpg" alt="Джакузи">
+                    </div>
+                </a>
+                <a href="img/gallery_page/massage_zone.jpg" data-lightbox="HotelGallery" data-title="Комната для массажа">
+                    <div class="galleryFoto" data-bg="img/gallery_page/massage_zone.jpg">
+                        <img src="img/gallery_page/massage_zone.jpg" alt="Комната для массажа">
+                    </div>
+                </a>
+            </section>
+    
+            <section class="RoomGallery">
+                <h2>Номера</h2>
+                <a href="img/gallery_page/bedroom1.jpg" data-lightbox="HotelGallery" data-title="Номер среднего класса">
+                    <div class="galleryFoto" data-bg="img/gallery_page/bedroom1.jpg">
+                        <img src="img/gallery_page/bedroom1.jpg" alt="Номер среднего класса">
+                    </div>
+                </a>
+                <a href="img/gallery_page/bedroom2.jpg" data-lightbox="HotelGallery" data-title="Номер низкого класса">
+                    <div class="galleryFoto" data-bg="img/gallery_page/bedroom2.jpg">
+                        <img src="img/gallery_page/bedroom2.jpg" alt="Номер низкого класса">
+                    </div>
+                </a>
+                <a href="img/gallery_page/вип_комната.jpg" data-lightbox="HotelGallery" data-title="Номер класса VIP">
+                    <div class="galleryFoto" data-bg="img/gallery_page/вип_комната.jpg">
+                        <img src="img/gallery_page/вип_комната.jpg" alt="Номер класса VIP">
+                    </div>
+                </a>
+                <a href="img/gallery_page/вип_комната2.jpg" data-lightbox="HotelGallery" data-title="Номер класса VIP">
+                    <div class="galleryFoto" data-bg="img/gallery_page/вип_комната2.jpg">
+                        <img src="img/gallery_page/вип_комната2.jpg" alt="Номер класса VIP">
+                    </div>
+                </a>
+            </section>
+    
+            <section class="RelaxGallery">
+                <h2>Комнаты для релакса</h2>
+                <a href="img/gallery_page/welcome_cont_2.jpg" data-lightbox="HotelGallery" data-title="Место для чила">
+                    <div class="galleryFoto" data-bg="img/gallery_page/welcome_cont_2.jpg">
+                        <img src="img/gallery_page/welcome_cont_2.jpg" alt="Место для чила">
+                    </div>
+                </a>
+                <a href="img/gallery_page/relax1.jpg" data-lightbox="HotelGallery" data-title="Место для чила">
+                    <div class="galleryFoto" data-bg="img/gallery_page/relax1.jpg">
+                        <img src="img/gallery_page/relax1.jpg" alt="Место для чила">
+                    </div>
+                </a>
+                <a href="img/gallery_page/relax2.jpg" data-lightbox="HotelGallery" data-title="Место для чила">
+                    <div class="galleryFoto" data-bg="img/gallery_page/relax2.jpg">
+                        <img src="img/gallery_page/relax2.jpg" alt="Место для чила">
+                    </div>
+                </a>
+                <a href="img/gallery_page/sauna1.jpg" data-lightbox="HotelGallery" data-title="Баня">
+                    <div class="galleryFoto" data-bg="img/gallery_page/sauna1.jpg">
+                        <img src="img/gallery_page/sauna1.jpg" alt="Баня">
+                    </div>
+                </a>
+                <a href="img/gallery_page/sauna2.jpg" data-lightbox="HotelGallery" data-title="Сауна">
+                    <div class="galleryFoto" data-bg="img/gallery_page/sauna2.jpg">
+                        <img src="img/gallery_page/sauna2.jpg" alt="Сауна">
+                    </div>
+                </a>
+                <a href="img/gallery_page/nice_place.jpg" data-lightbox="HotelGallery" data-title="Место для купания">
+                    <div class="galleryFoto" data-bg="img/gallery_page/nice_place.jpg">
+                        <img src="img/gallery_page/nice_place.jpg" alt="Место для купания">
+                    </div>
+                </a>
+            </section>
+        </div>
+       
+
+        <%- include('blocks/footer') -%>
+    </div>
+    <script>
+        // Навигационное меню при работе с 
+        document.addEventListener("DOMContentLoaded", () => {
+            const button = document.getElementById("active");
+            const nav = document.getElementById("NavMenu");
+ 
+            button.addEventListener("change", () => {
+                toggleTwoClasses(nav, "is-visible", "is-hidden", 500);
+            });
+        });
+
+        function toggleTwoClasses(element, first, second, timeOfAnimation) {
+            if (!element.classList.contains(first)) {
+                element.classList.add(first);
+                element.classList.remove(second);
+            } else {
+                element.classList.add(second);
+                window.setTimeout(function() {
+                element.classList.remove(first);
+                }, timeOfAnimation);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // код, зависящий от jQuery
+            if (window.jQuery) {
+                var verJquery = jQuery.fn.jquery;
+            }
+
+            $(document).ready(function() {
+                $(window).scroll(function() {    
+                    var scroll = $(window).scrollTop();
+ 
+                    if (scroll >= 20) {
+                    $("#Header").addClass("scrolled");
+ 
+                    $("#HeadPage").addClass("scrolled");
+                    $("#NavMenu").addClass("scrolled");
+ 
+                    } else {
+                    $("#Header").removeClass("scrolled");
+                    $("#HeadPage").removeClass("scrolled");
+                    $("#NavMenu").removeClass("scrolled");
+                    }
+                });
+            });
+
+            // подстановка текущего года в footer
+            $(".js-year").each(function() {
+                "use strict";
+                var date = new Date();
+                $(this).text(date.getFullYear());
+            });
+
+        });
+    </script>
+    <script>
+        AOS.init({
+            duration: 2200
+        });
+    </script>
+
+ <!-- install gallery  js -->
+ <script src="https:////cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+
+    <script>
+        lightbox.option({
+          'resizeDuration': 200,
+          'wrapAround': false,
+          'alwaysShowNavOnTouchDevices': true,
+          'disableScrolling': true,
+          'albumLabel': "%1 из %2"
+        })
+
+         /*==============================
+                BG BACKGROUND DATA BG
+            ==============================*/
+            $('.galleryFoto').each(function() {
+                "use strict";
+                if ($(this).attr("data-bg")) {
+                    $(this).css({
+                    'background': 'url(' + $(this).data('bg') + ')',
+                    'background-position': 'center center',
+                    'background-repeat': 'no-repeat',
+                    'background-size': 'cover',
+                    'background-attachment': 'scroll'
+                    });
+                }
+
+            });
+
+    </script>
+</body>
+</html>

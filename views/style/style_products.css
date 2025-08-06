@@ -1,0 +1,140 @@
+.ProductsMain h2{
+    display: block;
+    margin-top: 15ex;
+    text-align: center;
+
+    border-top: 1px solid #8b653b;
+    border-bottom: 1px solid #8b653b;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    width: 100%;
+}
+
+.product-item{
+
+    display: flex;
+    flex-direction: row;
+    width: 95%;
+    text-align: center;
+    /* align-items: center; */
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+    padding-bottom: 5vh;
+    border-bottom: 1px solid #8b653b;
+
+    text-align: center;
+    font-size: 5ex;
+}
+
+
+
+ 
+ 
+ .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ }
+ 
+ 
+ .swiper {
+    width: 480px;
+ }
+ 
+ 
+ .mySwiper2 {
+    width: 480px;
+    height: 320px;
+ }
+ 
+ 
+ .mySwiper {
+    height: 30%;
+    box-sizing: border-box;
+    margin: 10px;
+ }
+ 
+ 
+ .mySwiper .swiper-slide {
+    opacity: 0.4;
+ }
+ 
+ 
+ .swiper-slide {
+    background-position: center;
+ }
+ 
+ 
+.mySwiper .swiper-slide-thumb-active {
+   opacity: 1;
+}
+
+
+
+
+
+
+
+
+.product-item img{
+    width: 50%;
+
+}
+
+.textProductitem{
+   display: flex;
+   width: 50%;
+   flex-direction: column;
+   justify-content: space-around;
+}
+
+.textProductitem>button{
+   padding: 20px;
+   user-select: none;
+   -webkit-user-select: none;
+   -moz-user-select: none;
+   -ms-user-select: none;
+   cursor: pointer;
+   color: #dfd8c8;
+   background-color: rgba(48, 49, 47, 0.575);
+   padding: 10px 10px;
+   cursor: pointer;
+   
+}
+.textProductitem>button:hover{
+   background-color: rgba(103, 105, 101, 0.575);
+}
+.mySwiper>.swiper-wrapper {
+   display: flex;
+   justify-content: center;
+}
+@media (max-width: 900px) and (max-height: 915px) {
+   .product-item{
+      flex-direction: column;
+   }
+
+   .ProductsMain h2 {
+      margin-top: 9ex;
+   }
+   .mySwiper>.swiper-wrapper {
+      width: auto;
+      height: auto;
+   }
+   .mySwiper2 {
+      width: 100%;
+   }
+   .swiper{
+      width: auto;
+   }
+   .textProductitem{
+      align-self: center;
+      width: 100%;
+   }
+   .textProductitem>button{
+      margin-top: 20px;
+      
+   }
+}
+
+

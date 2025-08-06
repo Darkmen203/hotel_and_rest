@@ -1,0 +1,103 @@
+body{
+    scroll-behavior:smooth;
+}
+
+.MainMenu{
+    width: 100%;
+    margin-top: 20ex;
+    align-items: center; /* Выравнивает по вертикали */
+    text-align: center;
+    justify-items: center; /* Выравнивает по горизонтали */
+}
+
+.MainMenu h2{
+    border-top: 2px solid;
+    border-bottom: 2px solid;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+
+.categoryMenu{
+    
+    text-align: center;
+    position: sticky;
+    top: 17ex;
+    background-color: rgb(134, 121, 97);
+    /* padding: 13px 0; */
+    overflow: hidden;
+}
+
+.categoryMenu ul{
+    list-style-type: none;
+    display: inline-block;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    width: 100vw;
+    height: 6.2ch;
+    margin: 0;
+    padding: 0;
+}
+
+.mCSB_scrollTools.mCSB_scrollTools_horizontal {
+    position: absolute;
+    top: 81%;
+
+}
+
+.categoryMenu ul li{
+    display: inline-block;
+    /* white-space: nowrap; */
+    font-size: 2.4ch;
+    /* padding: 0 7.5px; */
+    padding: 13px 7.5px;
+}
+
+.categoryMenu ul li:hover{
+    background-color: rgb(104, 96, 81);
+    padding: 13px 11px;
+    cursor: pointer;
+}
+
+.activated{
+    background-color: rgb(104, 96, 81);
+    padding: 13px 11px !important;
+}
+
+.ProductMenu{
+    display:flex;
+    width: 90%;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    background-color: rgb(172, 154, 122);
+    margin: 25px auto 50px auto;
+}
+
+.Products{
+    margin-right: 40px;
+    margin: 15px 20px;
+    /* border: 10px solid rgb(163, 146, 116); */
+    background-color: rgb(163, 146, 116);
+}
+
+.Products img{
+    width: 300px;
+}
+
+
+@media (max-width: 1244px) {
+    .categoryMenu{
+        top: 16ex;
+    }
+}
+
+@media (max-width: 880px) {
+    .categoryMenu{
+    
+        
+        top: 8.9ex;
+       
+    }
+}

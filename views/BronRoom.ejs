@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- отложенная загрузка библиотеки jQuery -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <!-- подключение AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+ 
+     <!-- Подключение SwiperJS для создания слайдеров -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <!-- подключение font awesome для значков -->
+    <script src="https://kit.fontawesome.com/4aadb55bdf.js" crossorigin="anonymous"></script>
+ 
+    <!-- Подключение стилей для Шаблонных блоков -->
+    <link rel="stylesheet" href="style/style.css">  
+    <link rel="stylesheet" href="style/style_bron.css">  
+
+
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyHotelAndRestoran</title>
+</head>
+<body>
+    <div id="GlobalPage">
+        <!-- шапка сайта -->
+        <%- include('blocks/header') -%>
+        <section class="BronMain">
+            <h2>Бронирование</h2>
+            <section class="categories">
+                <div class="categories-menu">
+                    <h3 class="">КАТЕГОРИИ</h3>
+                    <nav class="category-menu">
+                        <ul id="category_items">
+                           
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="items">
+                    <div class="nav_items">
+                        
+                        <button class="openMobCategory" onclick="openMenuCategory()">Категории</button>
+
+                        <div class="sort_items">
+                            <span>Сортировать по:</span>
+                            <button data-sort_default="true" class="sort_but_default activetedButton" id="sort_but_default" onclick="Sort_Products(`default`)">По умолчанию</button>
+                            <button data-sort_price="none" id="sort_but_price" onclick="Sort_Products(`sort_price`)">По цене <i class="fa-solid fa-arrow-up" style="display: none;"></i> <i class="fa-solid fa-arrow-down" style="display: none;"></i> </button>
+
+                            <!-- <input id="q2" type="radio" name="sort">
+                            <label for="q2">По цене, по возрастанию</label><br>
+
+                            <input id="q3" type="radio" name="sort">
+                            <label for="q3">По цене, по убыванию</label><br> -->
+                        </div>
+
+                    </div>
+                    <ul id="products">
+                       
+                    </ul>
+                </div>
+            </section>
+        </section>
+
+
+
+        <%- include('blocks/footer') -%>
+    </div>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+
+    <script>
+
+        window.addEventListener ('pageshow', function (event) {
+        if (event.persisted) {
+           
+            window.location.reload();
+        } else {
+        }
+        });
+        // Навигационное меню при работе с 
+        document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("active");
+        const nav = document.getElementById("NavMenu");
+
+        button.addEventListener("change", () => {
+            toggleTwoClasses(nav, "is-visible", "is-hidden", 500);
+        });
+        });
+
+        function toggleTwoClasses(element, first, second, timeOfAnimation) {
+        if (!element.classList.contains(first)) {
+            element.classList.add(first);
+            element.classList.remove(second);
+        } else {
+            element.classList.add(second);
+            window.setTimeout(function() {
+            element.classList.remove(first);
+            }, timeOfAnimation);
+        }
+        }
+
+
+
+
+
+
+        const socket = io()
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // код, зависящий от jQuery
+            if (window.jQuery) {
+            var verJquery = jQuery.fn.jquery;
+            // выведем версию jQuery в консоль
+            }
+
+
+            
+            // 
+            // 
+            //          ПОДГРУЗКА БД 
+            // 
+            // 
+
+
+            
+            const $category_items = document.getElementById('category_items')
+        
+            const newItem = (content) => {
+                const item = document.createElement('li')
+                item.innerHTML = content
+                return item
+            }
+        
+        
+            socket.emit("loadCategoryItems_server", "BronRoom");
+            // получаем данные от сервера
+            socket.on('loadCategoryItems_client', (res) => {
+                for(item in res){
+                    $category_items.appendChild(newItem(`<button href="#" onclick="Load_Products_FromCategory('${res[item].title}')" >${res[item].title}</button>`))
+                }
+                $("#category_items li").first().addClass("active");
+            })
+            const $products_items = document.getElementById('products');
+            socket.on('loadProductsItems_client', (res) => {
+                
+                let i = 1;
+                $products_items.innerHTML = ""
+                for(item in res){
+                    $products_items.appendChild(newItem(` <img src="img/${res[item]['image_name']}">
+                        <p class="title_product">${res[item]['name_product']}</p>
+                        <!--<p class="description_product">${res[item].descriptions}</p>-->
+                        <p id="price">${res[item].price} руб.</p>`)
+                    );
+                    $("#products li").last().data({
+                        'id': res[item].name_product.split(' ').join('&')+res[item].id,
+                        'title': res[item].name_product,
+                        'price': res[item].price,
+                        'descriptions': res[item].descriptions,
+                        'img': res[item].image_name
+                    });
+                    $("#products li").last().css({
+                        "--default": `${i}`,
+                        "--cost": res[item].price,
+                        "--topcost": (-1)*res[item].price
+                    })
+
+
+                    i++;
+                }
+                
+            })
+            
+
+
+            // 
+            // 
+            //          СКРОЛЛИНГ 
+            // 
+            // 
+
+            $(document).ready(function() {
+                $(window).scroll(function() {    
+                    var scroll = $(window).scrollTop();
+
+                    if (scroll >= 20) {
+                    $("#Header").addClass("scrolled");
+
+                    $("#HeadPage").addClass("scrolled");
+                    $("#NavMenu").addClass("scrolled");
+
+                    } else {
+                    $("#Header").removeClass("scrolled");
+                    $("#HeadPage").removeClass("scrolled");
+                    $("#NavMenu").removeClass("scrolled");
+                    }
+                });
+            });
+
+            // подстановка текущего года в footer
+            $(".js-year").each(function() {
+                "use strict";
+                var date = new Date();
+                $(this).text(date.getFullYear());
+            });
+
+
+            
+
+
+            Load_Products_FromCategory("Бронирование номеров");
+
+            $(document).ready(function() {
+                $('#products').on('click', 'li', function(){
+                    window.location.href = `/${$(this).data('id')}`;
+                });
+            });
+
+
+            
+        });
+        function openMenuCategory(){
+            // show_category
+            // categories-menu
+           
+            $('.categories-menu').toggleClass("show_category");
+            if($('.categories-menu').hasClass("show_category")){
+                $('body').css('overflow-y', 'hidden')
+
+            }else{
+                $('body').css('overflow-y', 'scroll')
+            }
+        }
+        function Load_Products_FromCategory(type){
+            if($(window).width() <= 900 && $('.categories-menu').hasClass("show_category")){
+                $('.categories-menu').toggleClass("show_category");
+                $('body').css('overflow-y', 'scroll')
+            }
+            if(type == "Бронирование номеров"){
+                $('#category_items li').last().removeClass('active');
+                $('#category_items li').first().addClass('active');
+                socket.emit("Load_Products_FromCategory_server", "BronRoom", 2);
+                
+            }else if("Бронирование столиков"){
+                $('#category_items li').last().addClass('active');
+                $('#category_items li').first().removeClass('active');
+                socket.emit("Load_Products_FromCategory_server", "BronRoom", 1);
+                
+            }
+        }
+    </script>
+    <!-- Подключение к AOS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 2200
+        });
+    </script>
+    <script>
+        
+            // 
+            // 
+            //          Сортировка предложений 
+            // 
+            // 
+        function Sort_Products(type){
+            if(type == 'default'){
+                if($('#sort_but_default').hasClass('activetedButton')){
+                }else{
+                    $('#sort_but_default').addClass('activetedButton');
+                    $('#sort_but_price').removeClass('activetedButton');
+
+                    $('#sort_but_price .fa-arrow-up').css('display','none');
+                    $('#sort_but_price .fa-arrow-down').css('display', 'none');
+                    $('#products li').css('order', "var(--default)");
+                }
+            }
+            else if('sort_price'){
+                if($('#sort_but_price .fa-arrow-up').css('display') == 'none'){
+                    $('#sort_but_price').addClass('activetedButton');
+                    $('#sort_but_default').removeClass('activetedButton');
+
+                    $('#sort_but_price .fa-arrow-up').css('display', 'inline-block');
+                    $('#sort_but_price .fa-arrow-down').css('display', 'none');
+                    $('#products li').css('order', "var(--cost)");
+
+
+                }else{
+                    $('#sort_but_price').addClass('activetedButton');
+                    $('#sort_but_default').removeClass('activetedButton');
+
+                    $('#sort_but_price .fa-arrow-up').css('display','none');
+                    $('#sort_but_price .fa-arrow-down').css('display', 'inline-block');
+                    $('#products li').addClass("RRRRR");
+                    $('#products li').css('order', "var(--topcost)");
+
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>

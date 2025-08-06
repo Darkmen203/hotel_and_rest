@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+     <!-- отложенная загрузка библиотеки jQuery -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Подключение SwiperJS для создания слайдеров -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <!-- подключение font awesome для значков -->
+    <script src="https://kit.fontawesome.com/4aadb55bdf.js" crossorigin="anonymous"></script>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    
+
+    
+    <title>MyHotelAndRestoran</title>
+
+</head>
+<body>
+    <div id="GlobalPage">
+        <!-- шапка сайта -->
+        <%- include('blocks/header') -%>
+              
+        
+        <!-- Главная информация об отеле -->
+        <!-- Основные фотографии -->
+        <section id="MainPhotoContainer">
+            <div class="swiper">
+                <div class="MainPhoto swiper-wrapper">
+                    <div class="MainPhotoItem swiper-slide" data-bg="img/BildingsOutSide.jpg">
+                        <img src="img/BildingsOutSide.jpg" alt="">
+                        <div class="infoMainPhoto">
+                            <p>Отель Ambiente 
+                                Lorem ipsum dolor sit
+                                amet consectetur adipisicing elit. Officia harum debitis pariatur, 
+                                veritatis doloribus perspiciatis ipsum explicabo dignissimos aliquam amet 
+                                itaque beatae libero rerum. Fugiat quisquam inventore voluptatum sequi vero porro ipsa 
+                                harum officiis quidem veniam obcaecati reprehenderit, impedit tempora alias natus, nostrum
+                                voluptate, optio repellat asperiores? Commodi, laborum officiis.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="MainPhotoItem swiper-slide" data-bg="img/eat.jpg">
+                        <img src="img/eat.jpg" alt="">
+                        <div class="infoMainPhoto">
+                            <p>Описание</p>
+                        </div>
+                    </div>
+                    <div class="MainPhotoItem swiper-slide" data-bg="img/bathroom.jpg">
+                        <img src="img/bathroom.jpg" alt="">
+                        <div class="infoMainPhoto">
+                            <p>Описание</p>
+                        </div>
+                    </div>
+    
+                    <div class="MainPhotoItem swiper-slide" data-bg="img/bedroom1.jpg">
+                            <img src="img/bedroom1.jpg" alt="">
+                        <div class="infoMainPhoto">
+                            <p>Описание</p>
+                        </div>
+                    </div>
+                    <div class="MainPhotoItem swiper-slide" data-bg="img/bedroom2.jpg">
+                            <img src="img/bedroom2.jpg" alt="">
+                        <div class="infoMainPhoto">
+                            <p>Описание</p>
+                        </div>
+                    </div>
+                    <div class="MainPhotoItem swiper-slide" data-bg="img/waterpool.jpg">
+                            <img src="img/waterpool.jpg" alt="">
+                        <div class="infoMainPhoto">
+                            <p>Отель Ambiente 
+                                Lorem ipsum dolor sit
+                                amet consectetur adipisicing elit. Officia harum debitis pariatur, 
+                                veritatis doloribus perspiciatis ipsum explicabo dignissimos aliquam amet 
+                                itaque beatae libero rerum. Fugiat quisquam inventore voluptatum sequi vero porro ipsa 
+                                harum officiis quidem veniam obcaecati reprehenderit, impedit tempora alias natus, nostrum
+                                voluptate, optio repellat asperiores? Commodi, laborum officiis.</p>
+                        </div>
+                    </div>
+    
+                </div>
+                <!-- div с классом swiper-pagination в нем будем делать пагинацию
+                т.е. нумерацию страниц -->
+                <!-- создаем стрелки для слайдов -->
+                <div class="containerpagnition" id="containerpagnition">
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination" style="z-index: 5;"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+    
+    
+            
+            </div>
+        </section>
+        
+        <section class="welcome-block " data-aos="zoom-in">
+            <div class="Welcome-content" id="WelcomHotel">
+                <h1 id="Welcome-description" class="hidden-wd">Добро Пожаловать в Katu & Arevs отель-ресторан</h1>
+
+                <div class="welcome-container-image shadow-left-bottom">
+                    <div class="shadow-image-outer">
+                        <div class="welcome-image bg-image-cover lazyloaded" style="background-image: url(img/welcome_cont_1.jpg);">
+                            <img src="img/welcome_cont_1.jpg" alt="Здание Hotel & Restaurant Katu & Arev">
+                        </div>
+                    </div>
+                </div> 
+
+                <div class="Welcome-description">
+                    <h1>Добро Пожаловать в Katu & Arevs отель-ресторан</h1>
+                    <span span id="TextForWelcome">Добро Пожаловать в 5-ти звездочный отель и ресторан с мишленовской звездой Katu & Arevs. 
+                        Вас встретит хорошая атмосфера, профессиональный коллектив и уютная обстановка.
+                    </span>   
+                </div>
+                
+            </div>
+    
+            <div class="Welcome-content" id="HelloHotel" data-aos="zoom-in">
+                <h1 id="Welcome-description" class="hidden-wd">Добро Пожаловать в Katu & Arev Hotel</h1>
+
+                <div class="welcome-container-image shadow-left-bottom">
+                    <div class="shadow-image-outer">
+                        <div class="welcome-image bg-image-cover lazyloaded" style="background-image: url(img/welcome_cont_2.jpg);">
+                            <img src="img/welcome_cont_2.jpg" alt="Интерьер внутри отеля Katu & Arev Hotel-Restaurant">
+                        </div>
+                    </div>
+                </div> 
+                <div class="Welcome-description">
+                    <h1>Добро Пожаловать в Katu & Arev Hotel</h1>
+                    <span>Наш отель располагается в самом центре города, что облегчает ваше пребывание в городе. Вас встретит парковщик на входе в отель,
+                        также носильщик доставит ваши вещи в номер. Пока вы будете осматривать отель, Экскурсию по нему проведет один из наших сотрудников,
+                        чтобы вы смогли в полной мере наслаждаться пребыванием у нас.
+                    </span>
+            </div>
+
+            </div>
+            <div class="Welcome-content" id="HelloRestaurant" data-aos="zoom-in">
+                <h1 id="Welcome-description" class="hidden-wd"><span>Добро Пожаловать в Katu & Arev Restaurant</span></h1>
+
+                <div class="welcome-container-image shadow-left-bottom">
+                    <div class="shadow-image-outer">
+                        <div class="welcome-image bg-image-cover lazyloaded" style="background-image: url(img/welcome_cont_3.jpg);">
+                            <img src="img/welcome_cont_3.jpg" alt="Интерьер внутри ресторана Katu & Arev Hotel-Restaurant">
+                        </div>
+                    </div>
+                </div> 
+                <div class="Welcome-description">
+                    <h1>Добро Пожаловать в Katu & Arev Restaurant</h1>
+                    <span>Наш ресторан богат изобилием блюд. Насладитесь непревзойденным вкусом и 
+                        атмосферой. Вас будут ждать музыкальный оркестр типа классика.
+                    </span>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="mapYandex" data-aos="zoom-in">
+            <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A494c7e63fc804fa603f1bae6c1a76efd96a473ee0fdee0a6374c02c20f9a0b81&amp;width=100%&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+        </section>
+        
+        <section class="Special_Offer" id="Special_Offer" data-aos="zoom-in">
+            <h1><span>Специальные предложения</span></h1>
+            <div class="swiper2">
+                <div class="Special_Offers swiper-wrapper">
+                    <div class="Special_Offer_items swiper-slide">
+                        <div class="offer-image bg-image-cover lazyloaded" data-bg="img/виноОффер.jpg" data-bg_mobile="img/виноОфферMobile.png">
+                            <img src="img/виноОффер.jpg" data-src="" alt="">
+                        </div>
+                        <div class="offer-description">
+                            <div class="offer-header">
+                                <h2>Акция дня</h2>
+                                <p>Вино за счет заведения</p>
+                                <!-- Вино за счет заведения -->
+                                <a class="buttonBookHow" href="#"><span>Забронировать</span>
+                                    <svg class="arrow-for-button" viewBox="0 0 26 32">
+                                        <path class="path1" d="M26.286 17.143q0 0.964-0.661 1.625l-11.625 11.625q-0.696 0.661-1.625 0.661-0.911 0-1.607-0.661l-1.339-1.339q-0.679-0.679-0.679-1.625t0.679-1.625l5.232-5.232h-12.571q-0.929 0-1.509-0.67t-0.58-1.616v-2.286q0-0.946 0.58-1.616t1.509-0.67h12.571l-5.232-5.25q-0.679-0.643-0.679-1.607t0.679-1.607l1.339-1.339q0.679-0.679 1.607-0.679 0.946 0 1.625 0.679l11.625 11.625q0.661 0.625 0.661 1.607z"></path>
+                                    </svg>
+                                </a>
+                               
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Special_Offer_items swiper-slide">
+                        <div class="offer-image bg-image-cover lazyloaded" data-bg="img/виноОффер.jpg" data-bg_mobile="img/виноОфферMobile.png">
+                            <img src="img/виноОффер.jpg" data-src="" alt="">
+                        </div>
+                        <div class="offer-description">
+                            <div class="offer-header">
+                                <h2>Жаркое лето!!!</h2>
+                                <p>Только сегодня отдаем номер люкс со скидкой в 20%</p>
+                                <!-- Только сегодня отдаем номер люкс со скидкой в 20% -->
+                                <a class="buttonBookHow" href="#"><span>Забронировать</span>
+                                    <svg class="arrow-for-button" viewBox="0 0 26 32">
+                                        <path class="path1" d="M26.286 17.143q0 0.964-0.661 1.625l-11.625 11.625q-0.696 0.661-1.625 0.661-0.911 0-1.607-0.661l-1.339-1.339q-0.679-0.679-0.679-1.625t0.679-1.625l5.232-5.232h-12.571q-0.929 0-1.509-0.67t-0.58-1.616v-2.286q0-0.946 0.58-1.616t1.509-0.67h12.571l-5.232-5.25q-0.679-0.643-0.679-1.607t0.679-1.607l1.339-1.339q0.679-0.679 1.607-0.679 0.946 0 1.625 0.679l11.625 11.625q0.661 0.625 0.661 1.607z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- создаем стрелки для слайдов -->
+            <div class="nav-button-slider_offers" id="nav-button-slider_offers">
+                <div class="swiper-button-prev" id="button-prev-offer" ></div>
+                <div class="swiper-button-next" id="button-next-offer" ></div>
+            </div>
+        </section>
+        <section class="Brand_story" id="Brand_story" data-aos="zoom-in">
+            <h1><span>История бренда</span></h1>
+
+            <div class="story-description">
+                <div class="story-header">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                        Id vero dignissimos incidunt laudantium iusto, non, quia quam explicabo rerum blanditiis sed facilis, 
+                        velit nulla eum sit. Provident tenetur enim similique sequi corporis asperiores hic doloribus,
+                        mollitia eligendi assumenda dicta modi officiis excepturi nulla dolores quis repellat? 
+                    </p>
+                    <p id="story_next_p">
+                        Veritatis repudiandae nostrum aliquid, cumque delectus non autem voluptatem? Quidem quas perferendis 
+                        dolore nihil ab sit porro est dolorem sint amet quibusdam, nulla iusto assumenda velit accusamus rem 
+                        cupiditate vero totam? Sequi culpa saepe, adipisci, deserunt sint animi ea delectus omnis
+                        laborum placeat error dicta. Veritatis, sed? Maxime velit porro officia, perspiciatis error tempore?
+                    </p>
+                    <button id="story_but">Читать далее</button>
+                </div>
+                <img src="img/brand_story.jpg" alt="">
+            </div>
+        </section>
+        <%- include('blocks/footer') -%>
+
+    </div>
+    <script>
+        // Скрипт для слайдера 
+        var swiper = new Swiper('#MainPhotoContainer .swiper', {
+            // Optional parameters
+            direction: 'horizontal',
+            loop: true,
+            speed: 1000,
+            
+            pauseOnMouseEnter: true, // остановить автопроигрывание при наведении
+
+            // If we need pagination
+            pagination: {
+                el: '#containerpagnition .swiper-pagination',
+                clickable: true,
+            },
+
+            
+            // Navigation arrows
+            navigation: {
+                nextEl: '#containerpagnition .swiper-button-next',
+                prevEl: '#containerpagnition .swiper-button-prev',
+            },
+
+            // And if we need scrollbar
+            // scrollbar: {
+            //     el: '.swiper-scrollbar',
+            // },
+        });
+
+      </script>
+
+    <script>
+        // Навигационное меню при работе с 
+        document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("active");
+        const nav = document.getElementById("NavMenu");
+
+        button.addEventListener("change", () => {
+            toggleTwoClasses(nav, "is-visible", "is-hidden", 500);
+        });
+        });
+
+        function toggleTwoClasses(element, first, second, timeOfAnimation) {
+        if (!element.classList.contains(first)) {
+            element.classList.add(first);
+            element.classList.remove(second);
+        } else {
+            element.classList.add(second);
+            window.setTimeout(function() {
+            element.classList.remove(first);
+            }, timeOfAnimation);
+        }
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // код, зависящий от jQuery
+            if (window.jQuery) {
+                var verJquery = jQuery.fn.jquery;
+            
+            }
+            /*==============================
+                BG BACKGROUND DATA BG
+            ==============================*/
+            $('.MainPhotoItem').each(function() {
+                "use strict";
+                if ($(this).attr("data-bg")) {
+                    $(this).css({
+                    'background': 'url(' + $(this).data('bg') + ')',
+                    'background-position': 'center center',
+                    'background-repeat': 'no-repeat',
+                    'background-size': 'cover',
+                    'background-attachment': 'scroll'
+                    });
+                }
+            });
+            $('.offer-image').each(function() {
+                "use strict";
+                if($(window).width() > 900){
+                    if ($(this).attr("data-bg")) {
+                        $(this).css({
+                        'background': 'url(' + $(this).data('bg') + ')',
+                        'background-position': 'center center',
+                        'background-repeat': 'no-repeat',
+                        'background-size': 'cover',
+                        'background-attachment': 'scroll'
+                        });
+                    }
+                }else
+                    if ($(this).attr("data-bg_mobile")) {
+                            $(this).css({
+                            'background': 'url(' + $(this).data('bg_mobile') + ')',
+                            'background-position': 'center center',
+                            'background-repeat': 'no-repeat',
+                            'background-size': 'contain',
+                            'background-attachment': 'scroll'
+                            });
+                        }
+
+            });
+
+            $(document).ready(function() {
+                $(window).scroll(function() {    
+                    var scroll = $(window).scrollTop();
+
+                    if (scroll >= 20) {
+                    $("#Header").addClass("scrolled");
+
+                    $("#HeadPage").addClass("scrolled");
+                    $("#NavMenu").addClass("scrolled");
+
+                    } else {
+                    $("#Header").removeClass("scrolled");
+                    $("#HeadPage").removeClass("scrolled");
+                    $("#NavMenu").removeClass("scrolled");
+                    }
+                });
+            });
+            // кнопка читать далее для истории бренда
+            $("#story_but").click(function() {
+                var text_but = $(this).text();
+                if(text_but == "Читать далее"){
+                    $(this).text("Читать меньше");
+                    $("#story_next_p").slideDown(1000);
+                }else{
+                    $(this).text("Читать далее");
+                    $("#story_next_p").slideUp(1000);
+                }
+            });
+
+            // подстановка текущего года в footer
+            $(".js-year").each(function() {
+                "use strict";
+                var date = new Date();
+                $(this).text(date.getFullYear());
+            });
+
+        });
+            // swiper для акций
+        var swiper = new Swiper('#Special_Offer .swiper2', {
+            // Optional parameters
+            direction: 'horizontal',
+            loop: false,
+            speed: 1000,
+            // animate slider
+            // autoplay: {
+            //     delay: 5000, // время между переходами (в миллисекундах)
+            //     waitForTransition: true,
+            // },
+            pauseOnMouseEnter: true, // остановить автопроигрывание при наведении
+            allowTouchMove:false,
+
+
+            
+            // Navigation arrows
+            navigation: {
+                nextEl: '#nav-button-slider_offers .swiper-button-next',
+                prevEl: '#nav-button-slider_offers .swiper-button-prev',
+            },
+
+        });
+        
+        
+    </script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 2200
+        });
+    </script>
+</body>
+</html>

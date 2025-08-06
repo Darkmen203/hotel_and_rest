@@ -1,0 +1,20 @@
+.BronMain{
+
+    display: flex;
+    flex-direction: column;
+    margin-top: 20ex;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    /* padding-bottom: 20px; */
+    border-bottom: 1px solid #8b653b;
+}
+
+.BronMain h1{
+    border-top: 1px solid #8b653b;
+    border-bottom: 1px solid #8b653b;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    width: 100%;
+}

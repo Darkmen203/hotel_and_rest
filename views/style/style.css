@@ -1,0 +1,1578 @@
+html {
+    --scrollbarBG: #727577;
+    --thumbBG: #ffffff;
+    /* новый синтаксис скролл бара */
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumbBG) var(--scrollbarBG);
+
+    scrollbar-gutter: stable;
+  }
+  /* размеры полосы прокрутки
+     ширина для вертикальной полосы */
+  body::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  /* сам бегунок полосы прокрутки */
+  body::-webkit-scrollbar-track {
+    background: var(--scrollbarBG);
+  }
+  body::-webkit-scrollbar-thumb {
+    /* background-color: var(--thumbBG) ;
+    border-radius: 6px;
+    border: 5px solid var(--scrollbarBG); */
+    box-shadow: inset 0 0 10px rgb(233, 219, 219);
+  }
+
+
+body{
+    width: 100%;
+    margin: 0;
+    background-color:#a39274;
+    color: #dfd8c8;
+    font-family: "Platin",Garamond,serif;
+    overflow-x: hidden;
+    /* overflow-y: ; */
+
+}
+
+
+
+/* -------------------------------------------
+                Header Hotel And Arev
+----------------------------------------------*/
+
+
+header{
+    position: sticky;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    top: 0px;
+    left: 0;
+    z-index: 5;
+    width: 100%;
+    transition: all .6s;
+}
+#Header.scrolled{
+    background-color:#867961;
+
+}
+.HeadPage{
+    /* display: flex; */
+    margin: 0;
+    text-align: center;
+    height: 10ex;
+    padding: 0 2px;
+    text-align: center;
+    scroll-margin-top: 1em;
+
+
+}
+
+.HeadPage>img{
+    position: absolute;
+    margin: 0;
+    height: 10ex;
+    width: 11ex;
+    left: 0%;
+    border: 0;
+}
+.HeadPage>span{
+    border: 2px;
+    letter-spacing: 0.4ch;
+    word-spacing: 0.7ch;
+    text-align: center;/* Fills to parents borders */
+    margin: 0;
+    font-size: 5ch;
+    /* border-color: #000; */
+
+}
+
+
+
+
+
+/* -------------------------------------------
+                Menu Hotel And Arevs
+----------------------------------------------*/
+
+
+
+.Menu{
+    height: 7ex;
+    z-index: 5;
+}
+.navMenu{
+    z-index: 5;
+
+    display: grid;
+    height: 7ex;
+    border: 0.5px;
+    /* border-color: #000;  */
+    /* border-style: solid; Стиль границы */
+    grid-template-rows: 100%;
+    grid-template-columns: 10fr 10fr 10fr 10fr 10fr;
+}
+#NavMenu.scrolled{
+    background-color:#867961;
+
+}
+#NavMenu.scrolled>a{
+    border-color: #000; 
+    border-style: solid;/*  Стиль границы */
+    border-width: 0.1px 0px 0.1px 0.1px;
+
+}
+
+.navMenu:nth-child(n){
+    grid-column: n;
+
+}
+input[type="checkbox"]{
+    display: none;
+}
+
+
+/* Настройка текста в меню */
+.navMenu a:link{
+    text-decoration: none;
+    text-align: center;
+    align-items: center;
+
+
+}
+.navMenu a:hover{
+    background-color: rgba(17, 19, 14, 0.205);
+}
+.navMenu a>span{
+    margin: auto 0% auto 0%;
+    transform: translateY(-50%);
+    margin-top: auto;
+    line-height: 5ch;
+    font-size: large;
+    color: #dfd8c8;
+}
+.navMenu a:link span{
+    overflow: none;
+}
+
+
+/* TABLETS */
+
+@media (max-width: 1244px) and (max-height: 1500px) {
+    /* Head block */
+    .HeadPage{
+        height: 9ex;
+    }
+    
+    .HeadPage>img{
+        width: 8ch;
+        top: 0%;
+        height: 9ex;
+    }
+    .HeadPage>span{
+        font-size: 3.2ch;
+        margin: 1ch 0;
+        line-height: 6ex;
+        align-items: center;
+        letter-spacing: 0.4ch;
+        word-spacing: 0.7ch;
+    
+    }
+
+    /* nav menu gorizontal */
+    .navMenu a:link{
+        margin: 0.1px 0;
+
+    }
+    .navMenu a>span{
+        line-height: 2ch;
+    }
+}
+
+
+/* PHONE */
+
+@media (max-width: 880px) and (max-height: 920px) {
+    .HeadPage{
+        display: flex;
+        margin: 0;
+        justify-content: center;
+        border: 2px;
+        border-color: #000;
+        transition: all .6s;
+    }
+    #HeadPage.scrolled{
+        justify-content: right;
+        
+    }
+
+    .HeadPage>img{
+        right: 0;
+        left: auto;
+        width: auto;
+    }
+    .HeadPage>span{
+        display: none;
+    }
+
+
+
+
+    .Menu{
+        position: absolute;
+        top: 7ex;
+    }
+    .navMenu{
+        width: 19ex;
+        height: auto;
+        grid-template-rows: 10fr 10fr 10fr 10fr 10fr;
+        grid-template-columns: 100fr;
+        display: none;
+        transition: display 0.6s;
+        background-color:#867961;
+
+
+    }
+    .navMenu.is-visible {
+        display: grid;
+        opacity: 1;
+      
+        animation: fadeInFromNone 0.6s ease-in-out;
+    }
+    .navMenu.is-hidden {
+        animation: fadeOutFromBlock 0.5s ease-in-out;
+    }
+    @keyframes fadeInFromNone {
+        0% {
+          display: none;
+          opacity: 0;
+        }
+      
+        1% {
+          display: grid;
+          opacity: 0;
+        }
+      
+        100% {
+          display: grid;
+          opacity: 1;
+        }
+    }
+    @keyframes fadeOutFromBlock {
+        0% {
+          opacity: 1;
+        }
+      
+        100% {
+          opacity: 0;
+        }
+    }
+    .navMenu:nth-child(n){
+        grid-row: n;
+        grid-column: 1;
+    
+    }
+    #Home{
+        padding-top: 5px;
+    }
+    .navMenu #menuCafe>span{
+        line-height: 5ch;
+    }
+    .navMenu #Contact>span{
+        line-height: 5ch;
+    }
+ 
+    .navMenu #Gallery>span{
+        line-height: 5ch;
+    }
+
+    #active:checked ~ .navMenu{
+        display: grid;
+    }
+    .menu-btn{
+        position: absolute;
+        top: 0ex;
+        height: 50px;
+        width: 50px;
+        text-align: center;
+        line-height: 50px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 5;
+        transition: all 0.3s ease-in-out;
+    }
+    .menu-btn span,
+    .menu-btn:before,
+    .menu-btn:after{
+        content: "";
+        position: absolute;
+        top: calc(50% - 1px);
+        left: 30%;
+        width: 40%;
+        border-bottom: 2px solid rgb(255, 255, 255);
+        transition: transform .6s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    .menu-btn:before{
+    transform: translateY(-8px);
+    }
+    .menu-btn:after{
+    transform: translateY(8px);
+    }
+
+
+    .close {
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transition: background .6s;
+    }
+
+    /* closing animation */
+    #active:checked + .menu-btn span {
+        transform: scaleX(0);
+    }
+    #active:checked + .menu-btn:before {
+        transform: rotate(45deg);
+    }
+    #active:checked + .menu-btn:after {
+        transform: rotate(-45deg);
+    }
+    
+}
+
+
+/* -------------------------------------------
+                Main Foto Hotel And Arevs
+----------------------------------------------*/
+
+
+
+/* Main Photo */
+.MainPhoto {
+    width: 100vw;
+    /* height: 89vh; */
+    height: 100vh;
+
+    /* overflow: hidden; */
+    /* background: #000; */
+    margin: 0px 0;
+}
+/* .MainPhoto:nth-child(n){
+    /* display: none; 
+    grid-column: n;
+} */
+.MainPhotoItem img {
+    width: 100vw;
+    height: 87.71vh;
+    margin: 0;
+    border: 0;
+    object-fit: cover;
+    visibility: hidden;
+    opacity: 0;
+}
+.infoMainPhoto{
+    position: relative;
+    margin: 0 auto;
+    bottom: 25vh;
+    height: 13%;
+    max-width: 85%;
+    max-height: 13%;
+}
+.infoMainPhoto p {
+    font-size: 0.07em;
+}
+/* Работа со слайдером */
+.MainPhotoItem{
+    text-align: center;
+    font-size: 18em;
+    background-color: aliceblue;
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+}
+
+
+/* TABLETS */
+
+@media (max-width: 1244px) and (max-height: 1000px) {
+    .infoMainPhoto{
+        bottom: 35vh;
+        height: 13%;
+        max-width: 85%;
+        max-height: 13%;
+    }
+}
+
+.swiper{
+    text-align: center;
+    height: 100vh;
+}
+
+.containerpagnition{
+    display: inline-flex;
+    width: 30%;
+    
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+
+    position: absolute;
+    display: inline-flex;
+    width: 100%;
+    height: 25px;
+    z-index: 1;
+    bottom: 0.1vh;
+    left: 0;
+    width: 100%;
+    flex-direction: row;
+}
+.swiper-pagination{
+    position: relative !important;
+    width: auto !important;
+    order: 2;
+    bottom: 1px !important;
+}
+.swiper-pagination-bullet{
+    /* --swiper-pagination-bullet-horizontal-gap: 3vw; */
+    margin-top: auto;
+    margin-bottom: 0.2vh !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: rgb(255, 253, 253);
+
+    border: 0.15em double #008a77;
+}
+
+
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  content: "";
+}
+
+.swiper-button-prev {
+    order: 1;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 20.26 7.48'%3e%3cpath d='M.12 3.61s.02.07.05.09l.47.47C1.71 5.24 2.78 6.3 3.85 7.38c.01.02.03.04.05.05.12.09.31.06.38-.09.01-.01.01-.03.01-.05.01-.02.01-.03.01-.05V3.66h15.74c.3 0 .3-.48 0-.48H4.3V.24c0-.32-.5-.32-.5 0v6.47l-.04-.04C2.69 5.6 1.6 4.52.53 3.44l.2-.2L3.21.76c.2-.2-.11-.51-.31-.31L2.55.8.07 3.28c-.12.12-.06.27.05.33Z'/%3e%3c/svg%3e");
+}
+.swiper-button-next {
+    order: 3;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 20.26 7.48'%3e%3cpath d='M20.14 3.61s-.02.07-.05.09l-.47.47c-1.07 1.07-2.14 2.13-3.21 3.21a.12.12 0 0 1-.05.05c-.12.09-.31.06-.38-.09-.01-.01-.01-.03-.01-.05-.01-.02-.01-.03-.01-.05V3.66H.22c-.3 0-.3-.48 0-.48h15.74V.24c0-.32.5-.32.5 0v6.47l.04-.04c1.07-1.07 2.16-2.15 3.23-3.23l-.2-.2L17.05.76c-.2-.2.11-.51.31-.31l.35.35 2.48 2.48c.12.12.06.27-.05.33Z'/%3e%3c/svg%3e"); 
+} 
+
+.swiper-button-next,
+.swiper-button-prev {
+    background-position: center;
+    background-size: 40px;
+    background-repeat: no-repeat;
+    padding: 0px 16px;
+    width: 44px;
+    height: 40px;
+    outline: none;
+
+    position: relative;
+    margin-top: auto;
+    flex-direction: row-reverse;
+    padding: 0vh 16px !important;
+    top: -1vh;
+    padding-top: 0vh !important;
+}
+
+/* TABLETS */
+
+@media (max-width: 1244px) and (max-height: 1500px) {
+    .swiper-pagination{
+        width: auto !important;
+        bottom: auto !important;
+    }
+    .swiper-pagination-bullet{
+        /* --swiper-pagination-bullet-horizontal-gap: 3vw; */
+    
+        margin-bottom: 0.01vh !important;
+    }
+}
+
+/* PHONE */
+/* 880px */
+@media (max-width: 900px) and (max-height: 900px) {
+
+    .infoMainPhoto{
+        display: none;
+    }
+
+    .swiper-pagination-bullet{
+        /* --swiper-pagination-bullet-horizontal-gap: 3vw; */
+    
+        margin-bottom: 0.1vh !important;
+    }
+}
+
+
+
+/* -------------------------------------------
+                Welcome Hotel and Rest
+----------------------------------------------*/
+.welcome-block{
+    width: 100%;
+    border-bottom: 1px solid #8b653b;
+}
+.Welcome-content{
+    text-align: center;
+}
+.welcome-block .Welcome-description h1{
+    padding-right: 40px;
+    font-size: 42px;
+    letter-spacing: 3.36px;
+    line-height: 45px;
+    padding-top: 18px;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    border-top: 1px solid #8b653b;
+    border-bottom: 1px solid #8b653b;
+    order: 2;
+    font-family: "Knockout",Tahoma,sans-serif;
+    text-transform: uppercase;
+    /* padding-left: 20px; */
+}
+
+
+.welcome-block .Welcome-content {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    max-width: 990px;
+    /* padding-right: 35px; */
+    padding-top: 61px;
+    padding-bottom: 60px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.welcome-container-image {
+    padding: 0;
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.71;
+    padding-left: 30px;
+    padding-bottom: 30px;
+    overflow: hidden;
+    position: relative;
+    width: 479px;
+
+
+}
+.welcome-image{
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.welcome-container-image .shadow-image-outer {
+    height: 100%;
+    min-height: 500px;
+}
+
+.shadow-left-bottom .shadow-image-outer {
+    box-shadow: -20px 20px 45px rgba(0,0,0,.26);
+}
+.shadow-image-outer {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.welcome-image img {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.welcome-block .Welcome-description {
+    /* padding: 55px 0 55px 132px; */
+    text-align: center;
+    width: calc(100% - 479px);
+    font-size: 5ex;
+}
+.welcome-block .Welcome-description span{
+    width: 100%;
+}
+
+.hidden-wd{
+    width: 95%;
+    padding-right: 23px;
+    /* line-height: 45px; */
+    font-size: 13px;
+    letter-spacing: 2.56px;
+        line-height: 45px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+    border-top: 1px solid #8b653b;
+    border-bottom: 1px solid #8b653b;
+    order: 0;
+    font-family: "Knockout",Tahoma,sans-serif;
+    text-transform: uppercase;
+    display: none !important;
+}
+@media (max-width: 1244px) and (max-height: 1500px) {
+    .welcome-block{
+        width: 98vw;
+        padding-left: 2%;
+    }
+    .welcome-block .Welcome-content{
+        flex-direction: column;
+        align-items: center;
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .welcome-container-image {
+        padding: 0;
+        margin: 0;
+        outline: 0;
+        box-sizing: border-box;
+        font-size: 14px;
+        line-height: 1.71;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 30px;
+        overflow: hidden;
+        position: relative;
+        width: 90vw;
+    }
+    .welcome-block .Welcome-description {
+        width: calc(100% - 132px);
+        /* padding-left: 30px; */
+    }
+    .welcome-block .Welcome-description h1{
+        font-size: 30px;
+        letter-spacing: 2.56px;
+        line-height: 45px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+        display: none !important;
+    }
+    .hidden-wd {
+        display: inline !important;
+        font-size: 26px;
+    }
+    span {
+        font-size: 18px;
+        letter-spacing: .39px;
+        line-height: 22px;
+    }
+}
+
+@media (max-width: 900px) and (max-height: 900px) {
+    
+
+    .welcome-block{
+        width: 98vw;
+        padding-left: 2%;
+    }
+
+    .welcome-block .Welcome-content #Welcome-description{
+        padding-right: 10px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        line-height: 36px;
+        padding-bottom: 7px;
+        padding-top: 7px;
+        margin-bottom: 18px;
+
+    }
+    .welcome-block #Welcome-description span{
+        margin-top: 28px;
+    }
+
+    .welcome-block .Welcome-content{
+        flex-direction: column;
+        align-items: center;
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .welcome-container-image {
+        padding: 0;
+        margin: 0;
+        outline: 0;
+        box-sizing: border-box;
+        font-size: 14px;
+        line-height: 1.71;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 30px;
+        overflow: hidden;
+        position: relative;
+        width: 90vw;
+    }
+    .welcome-block .Welcome-description {
+        width: calc(100% - 132px);
+        /* padding-left: 30px; */
+    }
+    .welcome-block .Welcome-description h1{
+        font-size: 20px;
+        letter-spacing: 2.56px;
+        line-height: 45px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+        display: none !important;
+    }
+    .hidden-wd {
+        display: inline !important;
+        font-size: 13px;
+    }
+    span {
+        font-size: 18px;
+        letter-spacing: .39px;
+        line-height: 22px;
+    }
+
+}
+
+
+/* -------------------------------------------
+                Map Hotel and Rest
+----------------------------------------------*/
+
+
+.mapYandex{
+    display: inline-flex;
+    text-align: center;
+    justify-content: center;
+    width: 90vw;
+    padding-left: 6vw;
+    margin: 5% auto;
+}
+
+.mapYandex:nth-child(1){
+    width: 800px;
+    height: 400px;
+}
+
+
+/* -------------------------------------------
+                About Hotel and Rest
+----------------------------------------------*/
+
+.Special_Offer{
+    width: 90vw;
+    height: 800px;
+    text-align: center;
+    justify-content: center;
+    padding-left: 2%;
+    margin: 5% auto;
+}
+
+.Special_Offer h1{
+    /* padding-right: 60px; */
+    font-size: 42px;
+    letter-spacing: 3.36px;
+    line-height: 45px;
+    padding-top: 18px;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    border-top: 1px solid #8b653b;
+    border-bottom: 1px solid #8b653b;
+    order: 2;
+    font-family: "Knockout",Tahoma,sans-serif;
+    text-transform: uppercase;
+    width: 100vw;
+    padding-left: -3%;
+    margin-left: -6%;
+}
+
+
+@media (max-width: 900px) and (max-height: 915px) {
+    .Special_Offer{
+        width: 90%;
+        padding-left: 2%;
+        flex-direction: column;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+    .Special_Offer h1{
+        padding-right: 10px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        line-height: 36px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+    }
+}
+
+/* -------------------------------------------
+                    SWIPER OFFERS
+----------------------------------------------*/
+
+
+.swiper2{
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    overflow: hidden;
+    height: 600px;
+}
+
+.Special_Offers{
+    height: 100vh;
+    margin: 0px 0;
+}
+
+.offer-image{
+    height: 300px !important;
+}
+
+.offer-image img {
+    width: 100vw;
+    height: 87.71vh;
+    margin: 0;
+    border: 0;
+    object-fit: cover;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.nav-button-slider_offers{
+    position: relative;
+    left: -5%;
+    top: -40.05%;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    display: inline-flex;
+    width: 110%;
+    height: 18px;
+    z-index: 5;
+
+}
+
+#button-prev-offer,
+#button-next-offer{
+    width: 20px !important;
+    right: 0;
+}
+
+#button-prev-offer{
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3cpath d='M20 25a1 1 0 0 1-.71-.29l-8-8a1 1 0 0 1 0-1.42l8-8a1 1 0 1 1 1.42 1.42L13.41 16l7.3 7.29a1 1 0 0 1 0 1.42A1 1 0 0 1 20 25Z' data-name='Layer 2'/%3e%3cpath d='M0 0h32v32H0z' style='fill:none'/%3e%3c/svg%3e");
+    left: 0;
+    padding-left: 0 !important;
+}
+#button-next-offer{
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3cpath d='M12 25a1 1 0 0 1-.71-.29 1 1 0 0 1 0-1.42l7.3-7.29-7.3-7.29a1 1 0 1 1 1.42-1.42l8 8a1 1 0 0 1 0 1.42l-8 8A1 1 0 0 1 12 25Z' data-name='Layer 2'/%3e%3cpath d='M0 0h32v32H0z' style='fill:none'/%3e%3c/svg%3e");
+    right: 0;
+    /* left: 8px; */
+    padding-left: 0 !important;
+}
+
+
+@media (max-width: 900px) and (max-height: 915px) {
+    .swiper2{
+        width: 70vw;
+        margin-left: 9vw;
+    }
+
+    .nav-button-slider_offers{
+        top: -50.05%; 
+    }
+
+}
+
+.offer-header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.offer-header h2{
+    border-bottom: 1px solid #8b653b;
+    /* width: 100vw; */
+}
+
+.offer-header p{
+    color: #080808;
+    font-weight: bold;
+    height: 100px;
+}
+
+.offer-header a {
+    text-decoration: none;
+    overflow: hidden;
+    background-color: rgba(48, 49, 47, 0.575);
+    display: flex;
+    padding: 10px 10px;
+    align-items: center;
+    height: 20px;
+    cursor: pointer;
+    animation: Stokwidth 0.8s ease-in-out;
+    animation-fill-mode: forwards; 
+}
+
+@keyframes Stokwidth {
+    0% {
+        width: 170px;
+    }
+    100% {
+        width: 160px;
+    }
+}
+
+.offer-header a:hover{
+    background-color: rgba(17, 19, 14, 0.205);
+    animation: Towidth 0.6s ease-in-out;
+    animation-fill-mode: forwards; 
+}
+@keyframes Towidth {
+    0% {
+        width: 160px;
+    }
+    100% {
+        width: 170px;
+    }
+}
+
+.offer-header a span{
+    color:#dfd8c8;
+    text-transform: uppercase;
+
+}
+
+.offer-header>a>svg{
+    position: relative;
+    animation: fadeOutToLeft 0.6s ease-in, ToDisplayNone 1s ease-out;
+    animation-fill-mode: forwards; 
+    left: 20px;
+    display: none;
+    width: 10px;
+    position: absolute;
+
+}
+
+
+
+.buttonBookHow:hover>svg{
+    display: block;
+    position: relative;
+    animation: fadeInToLeft 0.6s ease-in-out;
+
+    animation-fill-mode: forwards; 
+    width: 10px;
+}
+
+@keyframes fadeInToLeft {
+    0% {
+      left: 20px;
+    }
+  
+    5% {
+      left: 15px;
+    }
+  
+    100% {
+      left: 5px;
+    }
+}
+@keyframes fadeOutToLeft {
+    0% {
+      left: 5px;
+    }
+  
+    100% {
+      left: 20px;
+      display: none;
+    }
+}
+
+@keyframes ToDisplayNone {
+    0% {
+        opacity: 1;
+        display: block;
+    }
+    
+    50%{
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        display: none;
+        width: 0;
+    }
+}
+
+@media (max-width: 900px) and (max-height: 915px) {
+    
+    @keyframes Stokwidth {
+        0% {
+            width: 145px;
+        }
+    
+        50%{
+            width: 140px;
+        }
+        100%{
+            width: 133px;
+        }
+    }
+
+    @keyframes Towidth {
+        0% {
+            width: 133px;
+        }
+    
+        100% {
+            width: 145px;
+        }
+    }
+
+    .offer-header a span{
+       font-size: 15px;
+    }
+
+}
+
+
+
+/* -------------------------------------------
+                    Brand story
+----------------------------------------------*/
+
+.Brand_story{
+    width: 90vw;
+    /* height: 800px; */
+    text-align: center;
+    justify-content: center;
+    padding-left: 2%;
+    margin: 5% auto;
+}
+
+.Brand_story h1{
+    /* padding-right: 60px; */
+    font-size: 42px;
+    letter-spacing: 3.36px;
+    line-height: 45px;
+    padding-top: 18px;
+    padding-bottom: 20px;
+    border-top: 1px solid #8b653b;
+    border-bottom: 1px solid #8b653b;
+    order: 2;
+    font-family: "Knockout",Tahoma,sans-serif;
+    text-transform: uppercase;
+    width: 100vw;
+    padding-left: -3%;
+    margin-left: -6%;
+}
+
+.story-description{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 990px;
+    padding-top: 11px;
+    padding-bottom: 60px;
+    margin: 0 auto;
+    height: 700px;
+
+}
+
+
+.story-header p{
+    font-size: 5ex;
+    margin-block-start: 0em;
+    padding-right: 35px;
+}
+
+#story_next_p{
+    display:none;
+}
+
+#story_but{
+    user-select: none;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    cursor:pointer;
+    color: #dfd8c8;
+    background-color: rgba(48, 49, 47, 0.575);
+    padding: 10px 10px;
+    cursor: pointer;
+}
+
+/* может сделаю анимацию позже */
+#story_but:hover{
+    background-color: rgba(17, 19, 14, 0.205); 
+}
+
+
+.story-description img{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 479px;
+    height: 600px;    
+    margin-top: 2%;
+}
+
+@media (max-width: 1244px) and (max-height: 1500px) {
+    .story-description{
+        height: 400px;
+    }
+    .story-header p{
+        font-size: 18px;
+    }
+    .story-description img{
+        width: 279px;
+        height: 400px;    
+        margin-top: 2%;
+    }
+
+   
+}
+
+@media (max-width: 900px) and (max-height: 915px) {
+    
+    .Brand_story h1{
+        padding-right: 10px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        line-height: 36px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+    }
+    .story-description{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        max-width: 320px;
+        padding-top: 11px;
+        height: 1020px;
+    
+    }
+    .story-header{
+        order: 2;
+        height: 520px;
+    }
+    
+    .story-header p{
+        font-size: 3ex;
+        padding-right: 0;
+    }
+    
+    #story_next_p{
+        display:none;
+    }
+    
+    #story_but{
+        user-select: none;
+        -webkit-user-select:none;
+        -moz-user-select:none;
+        -ms-user-select:none;
+        cursor:pointer;
+        color: #dfd8c8;
+        background-color: rgba(48, 49, 47, 0.575);
+        padding: 10px 10px;
+        cursor: pointer;
+    }
+    
+    .story-description img{
+        order: 1;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        padding-left: 15px;
+        padding-right: auto;
+        width: 90vw;
+        height: 400px;    
+        margin-top: 2%;
+    }
+}
+
+
+/* -------------------------------------------
+                    Footer Contact And Logo
+----------------------------------------------*/
+
+
+footer{
+    margin-top: 20px;
+    background-color: #000;
+    border-top: 1px solid #8b653b;
+}
+
+footer a{
+    font-family: "Knockout",Tahoma,sans-serif;
+    text-decoration: none;
+    color: #fff;
+}
+footer a:hover{
+    color: #8b653b;
+}
+
+.go-top:hover{
+    background-color: #867961;
+}
+footer .go-top{
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 60px;
+    height: 60px;
+    background-color: #1e1e1e;
+    box-shadow: 0 3px 40px rgba(0,0,0,.47);
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    left: 10px;
+    top: 10px;
+    font-family: "Knockout",Tahoma,sans-serif;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    line-height: 1;
+    transition: all .4s;
+    /* animation-fill-mode: forwards; s */
+
+    z-index: 500;
+    color: #fff;
+}
+footer .go-top img{
+    width: 1ch;
+    fill: #ffffff;
+}
+
+.footerContent{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 85vw;
+    padding: 0 0px;
+    padding-top: 60px;
+    margin: 0 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contactsAndLogo{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+}
+.contactsAndLogo img{
+    width: 50px;
+    height: 50px;
+    /* padding-left: 40%; */
+}
+.contactsAndLogo .FooterinfoP{
+    font-size: 15px;
+    line-height: 5ch;
+}
+.FooterinfoP a{
+    padding-left: 0px;
+    font-size: 15px;
+    display: inline;
+    width: auto;
+    height: auto;
+    background: none;
+    text-transform: none;
+    left: 0;
+    top: 0;
+    font-style: italic;
+
+}
+
+
+@media (max-width: 900px) and (max-height: 915px) {
+    footer{
+        margin-top: 60px;
+    }
+
+    footer .go-top{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 60px;
+        height: 60px;
+        background-color: #1e1e1e;
+        box-shadow: 0 3px 40px rgba(0,0,0,.47);
+        text-decoration: none;
+        font-size: 16px;
+        font-family: "Knockout",Tahoma,sans-serif;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        line-height: 1;
+        transition: all .4s;
+        /* animation-fill-mode: forwards; s */
+        color: #fff;
+    }
+    footer .go-top img{
+        width: 1ch;
+        fill: #ffffff;
+    }
+
+    .footerContent{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        width: 85vw;
+        padding: 0 30px;
+        padding-top: 60px;
+        margin: 0 0;
+    }
+
+    .contactsAndLogo{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 250px;
+        /* height: 250px; */
+    }
+    .contactsAndLogo img{
+        width: 50px;
+        height: 50px;
+        /* padding-left: 40%; */
+    }
+    .contactsAndLogo .FooterinfoP{
+        font-size: 14px;
+        line-height: 5ch;
+        width: 200px;
+        padding-left: 0;
+        align-self: flex-start;
+    }
+    .FooterinfoP a{
+        padding-left: 0px;
+        font-size: 13px;
+        display: inline;
+        width: auto;
+        height: auto;
+        background: none;
+        text-transform: none;
+    }
+}
+
+
+/* -------------------------------------------
+                    Social links
+----------------------------------------------*/
+
+.linkToSocial{
+    width: 100vw;
+    padding-bottom: 5px;
+    display: inline-flex;
+    justify-content: space-around;
+    border-top: 1px solid #8b653b;
+    padding-top: 5px;
+}
+
+.linkToSocial a{
+    color: #fff;
+    border-radius: 50%;
+    top: 0;
+    text-align: center;
+    line-height: 53px; /*центровка иконки в кнопке*/
+    font-size: 35px; /*размер иконки*/
+    backface-visibility: hidden;
+}
+.whatsapp-button{
+   padding-left: 3px !important; /*центровка иконки в кнопке*/
+}
+@media (max-width: 900px) and (max-height: 915px) {
+    .linkToSocial a{
+        line-height: 43px; /*центровка иконки в кнопке*/
+        font-size: 25px; /*размер иконки*/
+    }
+    
+}
+
+
+/* -------------------------------------------
+                    Footer rules
+----------------------------------------------*/
+
+.footer_rules{
+    background-color: rgb(45, 45,45);
+    box-sizing: border-box;
+    font-family: "Knockout",Tahoma,sans-serif;
+
+    font-size: 14px;
+    line-height: 1.71;
+
+    margin: 0;
+    padding: 0;
+    text-size-adjust: 100%;
+    outline: 0;
+}
+
+.footer_rules a{
+    font-size: 14px;
+    line-height: 1.71;
+    text-size-adjust: 100%;
+}
+
+.container_footer{
+    box-sizing: border-box;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin: auto;
+    max-width: 1142px;
+}
+
+.container_footer_inner{
+    padding: 18px 0;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-size: 14px;
+    font-family: "Knockout",Tahoma,sans-serif;
+
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+}
+
+.container_footer_inner nav{
+    padding: 0;
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+}
+
+.container_footer_inner nav ul{
+    list-style: none outside none;
+    padding: 0;
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    margin-bottom: 0;
+    list-style-type: none;
+    font-family: "Knockout",Tahoma,sans-serif;
+    flex-wrap: wrap;
+
+    
+}
+
+.container_footer_inner nav ul li{
+    padding: 0;
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+    display: list-item;
+    text-align: left;
+}
+.container_footer_inner nav ul li+li {
+    margin-left: 17px;
+}
+.container_footer_inner nav ul li a{
+    transition: color .4s;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline;
+    height: auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    top: 0;
+}
+
+.container_footer_inner nav ul a:hover {
+    color: #8b653b
+}
+
+.copyright{
+    padding: 0;
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1244px) and (max-height: 1500px) {
+    .footer_rules{
+
+        font-size: 12px;
+        line-height: 1.51;
+
+    }
+    .footer_rules span{
+
+        font-size: 12px;
+        line-height: 1.51;
+        letter-spacing: 1.6px;
+
+    }
+}
+
+
+@media (max-width: 900px) and (max-height: 915px) {
+    .footer_rules{
+        padding: 23px 0;
+        display: block;
+        text-align: center;
+    }
+    .container_footer{
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+    .container_footer_inner {
+        padding: 0;
+        flex-wrap: wrap;
+    }
+
+    .container_footer_inner nav{
+        width: 100%;
+    }
+    .container_footer_inner nav ul{
+        justify-content: center;
+        margin-bottom: 8px;
+        font-size: 14px;
+        letter-spacing: 1.05px;
+    }
+
+    .container_footer_inner nav ul li{
+        margin-bottom: 19px;
+        font-size: 15px;
+        line-height: 22px;
+        letter-spacing: 1.05px;
+    }
+    .copyright{
+        opacity: .65;
+        width: 100%;
+        font-size: 15px;
+        line-height: 22px;
+        letter-spacing: 1.05px;
+    }
+    .copyright span{
+        font-size: 15px;
+        line-height: 22px;
+        letter-spacing: 1.05px;
+    }
+}
+
+
+

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- отложенная загрузка библиотеки jQuery -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <!-- подключение AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+        <!-- Подключение SwiperJS для создания слайдеров -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <!-- подключение font awesome для значков -->
+    <script src="https://kit.fontawesome.com/4aadb55bdf.js" crossorigin="anonymous"></script>
+    
+    <!-- Подключение стилей для Шаблонных блоков -->
+    <link rel="stylesheet" href="style/style.css">  
+    <link rel="stylesheet" href="style/style_products.css">  
+
+
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyHotelAndRestoran</title>
+</head>
+<body>
+    <div id="GlobalPage">
+        <!-- шапка сайта -->
+        <%- include('blocks/header') -%>
+
+        <section class="ProductsMain">
+            <h2><%= title_name %></h2>
+            <section class="product-item">
+                <div class="swiper-container">
+                    <div class="swiper mySwiper2">
+                        <div class="swiper-wrapper">
+                            <%  let i = 0; 
+                                for (let key in resbd.image_array){
+                                    i++;
+                            %>
+                                <div class="swiper-slide slide_<%= i %>"><img src='img/<%= resbd.image_array[key] %>' alt=""></div>
+                             <% } %>
+                        </div>
+                    </div>
+         
+         
+                    <div thumbsSlider="" class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            <%  i = 0; 
+                                for (let key in resbd.image_array){ 
+                                    i++;
+                            %>
+                                <div class="swiper-slide slide_<%= i %>"><img src='img/<%= resbd.image_array[key] %>' alt=""></div>
+                             <% } %>
+                        </div>
+                    </div>
+                </div>
+                    <div class="textProductitem">
+                        <p>
+                            <%= resbd.descriptions %>
+                        </p>
+                        <span><%= resbd.price %> рублей</span>
+                        <button>Забронировать</button>
+                    </div>
+            </section>
+        </section>
+
+
+
+        <%- include('blocks/footer') -%>
+    </div>
+    <script>
+        //  Initialize Swiper
+        let swiper = new Swiper(".mySwiper", {
+        spaceBetween: 10,
+        slidesPerView: 4,
+        freeMode: true,
+        watchSlidesProgress: true,
+        });
+
+
+        let swiper2 = new Swiper(".mySwiper2", {
+        spaceBetween: 10,
+        thumbs: {
+        swiper: swiper,
+        },
+        });
+    </script>
+    <script>
+
+        window.addEventListener ('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+        });
+        // Навигационное меню при работе с 
+        document.addEventListener("DOMContentLoaded", () => {
+            const button = document.getElementById("active");
+            const nav = document.getElementById("NavMenu");
+
+            button.addEventListener("change", () => {
+                toggleTwoClasses(nav, "is-visible", "is-hidden", 500);
+            });
+        });
+
+        function toggleTwoClasses(element, first, second, timeOfAnimation) {
+            if (!element.classList.contains(first)) {
+                element.classList.add(first);
+                element.classList.remove(second);
+            } else {
+                element.classList.add(second);
+                window.setTimeout(function() {
+                element.classList.remove(first);
+                }, timeOfAnimation);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // код, зависящий от jQuery
+            if (window.jQuery) {
+                var verJquery = jQuery.fn.jquery;
+            }
+             // 
+            // 
+            //          СКРОЛЛИНГ 
+            // 
+            // 
+
+            $(document).ready(function() {
+                $(window).scroll(function() {    
+                    var scroll = $(window).scrollTop();
+
+                    if (scroll >= 20) {
+                    $("#Header").addClass("scrolled");
+
+                    $("#HeadPage").addClass("scrolled");
+                    $("#NavMenu").addClass("scrolled");
+
+                    } else {
+                    $("#Header").removeClass("scrolled");
+                    $("#HeadPage").removeClass("scrolled");
+                    $("#NavMenu").removeClass("scrolled");
+                    }
+                });
+            });
+
+            // подстановка текущего года в footer
+            $(".js-year").each(function() {
+                "use strict";
+                var date = new Date();
+                $(this).text(date.getFullYear());
+            });
+
+
+            
+
+
+
+
+            
+        });
+    </script>
+    <!-- Подключение к AOS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 2200
+        });
+    </script>
+
+</body>
+</html>

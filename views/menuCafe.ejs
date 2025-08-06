@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"> <!-- чтобы все выглядело норм -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Тоже надо -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- чтобы страница отображалась нормально -->
+    <title>MyHotelAndRestoran</title> 
+
+    <!-- подключение font awesome для значков -->
+    <script src="https://kit.fontawesome.com/4aadb55bdf.js" crossorigin="anonymous"></script>
+
+    <!-- отложенная загрузка библиотеки jQuery -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- скорлл бар для категорий -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/jquery.mcustomscrollbar/3.1.5/jquery.mCustomScrollbar.min.css">
+    <script defer src="https://cdn.jsdelivr.net/jquery.mcustomscrollbar/3.1.5/jquery.mCustomScrollbar.min.js"></script>
+
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style_menuCafe.css">
+</head>
+<body>
+
+    <div id="GlobalPage">
+        <!-- шапка сайта -->
+        <%- include('blocks/header') -%>
+
+
+    <div class = "MainMenu">
+        <h2> Меню Ресторана </h2>
+
+        <div class ="categoryMenu">
+
+            <ul class="scrolled_menu">
+                <li class="Button_Cat_Menu activated" id="But_Breakfast"> Завтраки </li>
+                <li class="Button_Cat_Menu" id="But_Cold_snacks"> Холодные закуски </li>
+                <li class="Button_Cat_Menu" id="But_Hot_snacks"> Горячие закуски </li>
+                <li class="Button_Cat_Menu" id="But_Business_lunches"> Бизнес-Ланчи </li>
+                <li class="Button_Cat_Menu" id="But_Salads"> Салаты </li>
+                <li class="Button_Cat_Menu" id="But_Hot_dishes"> Горячие блюда </li>
+                <li class="Button_Cat_Menu" id="But_Meat"> Мясо </li>
+                <li class="Button_Cat_Menu" id="But_Children_menu"> Детское меню </li>
+                <li class="Button_Cat_Menu" id="But_Desserts"> Десерты </li>
+                <li class="Button_Cat_Menu" id="But_Cold_drinks"> Холодные напитки </li>
+                <li class="Button_Cat_Menu" id="But_Hot_drinks"> Горячие напитки </li>
+                <li class="Button_Cat_Menu" id="But_Alcoholic_beverages"> Алкогольные напитки </li>
+            </ul>
+
+        </div>
+
+        <div class = "AllMenuProd">
+            <section class= "ProductMenu" id="Breakfast"> 
+                <div class="Products">
+                    <img src="img/img_menu_cafe/яичница.jpg" alt=""> 
+                    <p> Яичница с беконом </p>
+                    <p> 2000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+                
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Тосты.jpg" alt=""> 
+                    <p> Тосты </p>
+                    <p> 1000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Оладушки.jpg" alt=""> 
+                    <p> Оладушки </p>
+                    <p> 1500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Сырники.jpg" alt=""> 
+                    <p> Сырники </p>
+                    <p> 1500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Фруктовый салат.jpg" alt=""> 
+                    <p> Фруктовый салат </p>
+                    <p> 2000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+            </section>
+
+            <section class= "ProductMenu" id="Cold_snacks"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Винная тарелка.jpg" alt=""> 
+                    <p> Винная тарелка </p>
+                    <p> 2000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Закуска с икрой.jpg" alt=""> 
+                    <p> Закуска с икрой </p>
+                    <p> 3000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Закуска с лососем и икрой.jpg" alt=""> 
+                    <p> Закуска с лососем и икрой </p>
+                    <p> 3500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Нарезка с колбасой и сыром.jpg" alt=""> 
+                    <p> Нарезка с колбасой и сыром </p>
+                    <p> 2500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+            </section>
+
+            <section class= "ProductMenu" id="Hot_snacks"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Картофель-фри.jpg" alt=""> 
+                    <p> Картофель-фри </p>
+                    <p> 700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Картофель по деревенски.jpg" alt=""> 
+                    <p> Картофель по деревенски </p>
+                    <p> 700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Куриные крылья.jpeg" alt=""> 
+                    <p> Куриные крылья </p>
+                    <p> 1500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Куриные нагетсы.jpg" alt=""> 
+                    <p> Куриные нагетсы </p>
+                    <p> 1300 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Рыбные палочки.jpg" alt=""> 
+                    <p> Рыбные палочки </p>
+                    <p> 1700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Креветки.jpg" alt=""> 
+                    <p> Креветки </p>
+                    <p> 2000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Сырные палочки.jpg" alt=""> 
+                    <p> Сырные палочки </p>
+                    <p> 500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+            </section>
+
+            <section class= "ProductMenu" id="Business_lunches"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Говяжий суп.jpg" alt=""> 
+                    <p> Говяжий суп </p>
+                    <p> 1200 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Ланч полноценный обед.jpg" alt=""> 
+                    <p> Ланч "полноценный обед" </p>
+                    <p> 2500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Ланч полезный.jpg" alt=""> 
+                    <p> Ланч "полезный" </p>
+                    <p> 2300 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Ланч диетический.jpg" alt=""> 
+                    <p> Ланч "диетический" </p>
+                    <p> 1800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+            </section>
+        
+            <section class= "ProductMenu" id="Salads"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Цезарь с курицей.jpeg" alt=""> 
+                    <p> Цезарь с курицей </p>
+                    <p> 1000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Цезарь с креветками.jpeg" alt=""> 
+                    <p> Цезарь с креветками </p>
+                    <p> 1200 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Салат с баклажанами.jpg" alt=""> 
+                    <p> Салат с баклажанами </p>
+                    <p> 900 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Салат с курицей.jpg" alt=""> 
+                    <p> Салат с курицей </p>
+                    <p> 1100 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Постный салат.jpg" alt=""> 
+                    <p> Постный салат </p>
+                    <p> 1400 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Греческий салат.jpg" alt=""> 
+                    <p> Греческий салат </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+
+            </section>
+
+            <section class= "ProductMenu" id="Hot_dishes"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Говядина в соусе.jpg" alt=""> 
+                    <p> Говядина в соусе </p>
+                    <p> 2500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Стейк.jpg" alt=""> 
+                    <p> Стейк </p>
+                    <p> 2300 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Куриная ножка.jpg" alt=""> 
+                    <p> Куриная ножка </p>
+                    <p> 1500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Куриный гриль.jpg" alt=""> 
+                    <p> Куриный гриль </p>
+                    <p> 1800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Жареная рыба.jpg" alt=""> 
+                    <p> Жареная рыба </p>
+                    <p> 2700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Запеченная рыба.jpg" alt=""> 
+                    <p> Запеченная рыба </p>
+                    <p> 2500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Запеченные баклажаны.jpg" alt=""> 
+                    <p> Запеченные баклажаны </p>
+                    <p> 1200<i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Грибы.jfif" alt=""> 
+                    <p> Грибы </p>
+                    <p> 1000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+
+                </div>
+            </section>
+
+            <section class= "ProductMenu" id="Meat"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Шашлык свинина.jpg" alt=""> 
+                    <p> Шашлык "свинина" </p>
+                    <p> 2000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Шашлык баранина.jpg" alt=""> 
+                    <p> Шашлык "баранина" </p>
+                    <p> 2500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Люла-кебаб с курицей.jpg" alt=""> 
+                    <p> Люла-кебаб с курицей </p>
+                    <p> 1700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Люла-кебаб со свининой.jpg" alt=""> 
+                    <p> Люла-кебаб со свининой </p>
+                    <p> 2000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+            </section>
+            
+            <section class= "ProductMenu" id="Children_menu"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Суп с курицей.jpg" alt=""> 
+                    <p> Суп с курицей </p>
+                    <p> 900 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Суп с вермишелью.jpg" alt=""> 
+                    <p> Суп с вермишелью </p>
+                    <p> 700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Детские макароны.jpg" alt=""> 
+                    <p> Детские макароны </p>
+                    <p> 700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Бургер.jpg" alt=""> 
+                    <p> Бургер </p>
+                    <p> 800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Оладушки.jpeg" alt=""> 
+                    <p> Оладушки </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+            </section>
+
+            <section class= "ProductMenu" id="Desserts"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Чизкейк.jpg" alt=""> 
+                    <p> Чизкейк </p>
+                    <p> 1100 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Малиновый десерт.jpg" alt=""> 
+                    <p> Малиновый десерт </p>
+                    <p> 800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Безе.jpg" alt=""> 
+                    <p> Безе </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Анна Павлова.jpg" alt=""> 
+                    <p> Анна Павлова </p>
+                    <p> 1000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Десерт с желе.jpeg" alt=""> 
+                    <p> Десерт с желе </p>
+                    <p> 900 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Клубника в стакане.jpg" alt=""> 
+                    <p> Клубника в стакане </p>
+                    <p> 800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Медовик.jpg" alt=""> 
+                    <p> Медовик </p>
+                    <p> 900 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Шоколадный торт.jpg" alt=""> 
+                    <p> Шоколадный торт </p>
+                    <p> 900 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Мороженое Микс.jpg" alt=""> 
+                    <p> Мороженое "Микс" </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Ягодное мороженое.jpg" alt=""> 
+                    <p> Ягодное мороженое </p>
+                    <p> 500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Клубничное мороженое.jpg" alt=""> 
+                    <p> Клубничное мороженое </p>
+                    <p> 500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+                </div>
+
+            </section>
+
+            <section class= "ProductMenu" id="Cold_drinks"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Лимонад классический.jpeg" alt=""> 
+                    <p> Лимонад "классический" </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Лимонад цитрусовый.png" alt=""> 
+                    <p> Лимонад "цитрусовый" </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Лимонад клубничный.png" alt=""> 
+                    <p> Лимонад "клубничный" </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Мохито.jpg" alt=""> 
+                    <p> Мохито </p>
+                    <p> 800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+            </section>
+
+            <section class= "ProductMenu" id="Hot_drinks"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Черный чай.jpg" alt=""> 
+                    <p> Черный чай </p>
+                    <p> 700 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Зеленый чай.jpg" alt=""> 
+                    <p> Зеленый чай </p>
+                    <p> 800 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Кофе.jpg" alt=""> 
+                    <p> Кофе </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Какао.jpg" alt=""> 
+                    <p> Какао </p>
+                    <p> 600 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Горячий шоколад.jpg" alt=""> 
+                    <p> Горячий шоколад </p>
+                    <p> 500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+            </section>
+
+            <section class= "ProductMenu" id="Alcoholic_beverages"> 
+            
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Вино.jpg" alt=""> 
+                    <p> Вино </p>
+                    <p> 1000 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Шампанское.jpg" alt=""> 
+                    <p> Шампанское </p>
+                    <p> 1100 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Коньяк.jpg" alt=""> 
+                    <p> Коньяк </p>
+                    <p> 1500 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+        
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Виски.jpg" alt=""> 
+                    <p> Виски </p>
+                    <p> 1200 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+
+                <div class="Products">
+                    <img src="img/img_menu_cafe/Пиво.jpg" alt=""> 
+                    <p> Пиво </p>
+                    <p> 900 <i class="fa fa-rub" aria-hidden="true" style=" font-size: 0.9em !important;"></i> </p>
+        
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <%- include('blocks/footer') -%>
+
+   
+</div>
+
+ <!-- Для меню -->
+
+ <script>
+    // Навигационное меню при работе с 
+    document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("active");
+        const nav = document.getElementById("NavMenu");
+
+        button.addEventListener("change", () => {
+            toggleTwoClasses(nav, "is-visible", "is-hidden", 500);
+        });
+        });
+
+        function toggleTwoClasses(element, first, second, timeOfAnimation) {
+        if (!element.classList.contains(first)) {
+            element.classList.add(first);
+            element.classList.remove(second);
+        } else {
+            element.classList.add(second);
+            window.setTimeout(function() {
+            element.classList.remove(first);
+            }, timeOfAnimation);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // код, зависящий от jQuery
+        if (window.jQuery) {
+        var verJquery = jQuery.fn.jquery;
+        // выведем версию jQuery в консоль
+        console.log(verJquery);
+        }
+
+
+        $(document).ready(function() {
+            $(window).scroll(function() {    
+                var scroll = $(window).scrollTop();
+
+                if (scroll >= 20) {
+                $("#Header").addClass("scrolled");
+
+                $("#HeadPage").addClass("scrolled");
+                $("#NavMenu").addClass("scrolled");
+
+                } else {
+                $("#Header").removeClass("scrolled");
+                $("#HeadPage").removeClass("scrolled");
+                $("#NavMenu").removeClass("scrolled");
+                }
+            });
+        });
+
+        // подстановка текущего года в footer
+        $(".js-year").each(function() {
+            "use strict";
+            var date = new Date();
+            $(this).text(date.getFullYear());
+        });
+
+    });
+
+</script>
+<script>
+    AOS.init({
+        duration: 2200
+    });
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // код, зависящий от jQuery
+        if (window.jQuery) {
+            var verJquery = jQuery.fn.jquery;
+            // выведем версию jQuery в консоль
+            console.log(verJquery);
+
+            $(".scrolled_menu").mCustomScrollbar({
+                axis: "x",              // горизонтальный скролл
+                theme: "dark-thin",  // тема
+                scrollInertia: "330",   // продолжительность прокрутки, значение в миллисекундах
+                
+                mouseWheel: {
+                    deltaFactor: 300    // кол-во пикселей на одну прокрутку колёсика мыши
+                }
+            });
+        }
+
+        $(".Button_Cat_Menu").click(function() {
+            let a = $(this).attr('id')
+
+            let koords = Number($(".categoryMenu").css("top").slice(0, -2))
+            koords = koords / 17 * 35
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $("#"+ a.slice(4,a.length)).offset().top - koords
+            }, 2000);
+
+        });
+
+
+
+
+        
+
+        var targetelem = "Breakfast";
+        var flagscroll = true;
+        var width_elem_category_menu = $('.activated').css('width');
+        console.log(width_elem_category_menu)
+        var pos_elem_category_menu = {
+            "But_Breakfast": $('#But_Breakfast').offset().left,
+            "But_Cold_snacks": $('#But_Cold_snacks').offset().left,
+            "But_Hot_snacks": $('#But_Hot_snacks').offset().left,
+            "But_Business_lunches": $('#But_Business_lunches').offset().left,
+            "But_Salads": $('#But_Salads').offset().left,
+            "But_Hot_dishes": $('#But_Hot_dishes').offset().left,
+            "But_Meat": $('#But_Meat').offset().left,
+            "But_Children_menu": $('#But_Children_menu').offset().left,
+            "But_Desserts": $('#But_Desserts').offset().left,
+            "But_Cold_drinks": $('#But_Cold_drinks').offset().left,
+            "But_Hot_drinks": $('#But_Hot_drinks').offset().left,
+            "But_Alcoholic_beverages": $('#But_Alcoholic_beverages').offset().left,
+        }
+        console.log(pos_elem_category_menu)
+        $(window).scroll(function() { // событие, которое отслеживает прокрутку
+            // текущее положение прокрутки сайта
+            var winScrollTop = $(this).scrollTop();
+
+            // размер окна сайта у пользователя
+            var winHeight = $(window).height();
+            var winWidth = $(window).width();
+            let koords = (Number($(".categoryMenu").css("top").slice(0, -2)) / 17 * 35)
+            // перебираем все категории нашего меню(грубо говоря страницы)
+            $('.ProductMenu').each(function() {
+                var target = $(this); // сам элемент, который будем проверять
+                var target_top = target.offset().top + koords; // координата верхней позиции элемента
+                var target_bottom = target.offset().top + target.height(); // координата нижней позиции элемента
+
+                if ((winScrollTop < target_top - winHeight) || (winScrollTop > target_bottom) && targetelem != $(this).attr('id')) {
+                } else {
+                    // console.log("В области видимости" + $(this).attr('id'));
+                    // удаляем класс ее активации у кнопок
+                    $(".Button_Cat_Menu").removeClass('activated')
+                    // добавляем класс активации кнопки к нужной нам категории
+                    $("#But_"+ $(this).attr('id')).addClass('activated');
+                    // let left = $('.mCSB_container').offset().left;
+                    // $('.mCSB_container').css({left: left}).stop().animate({
+                    //     left: "-" + $(".activated").offset().left+"px"
+                    // }, 2000);
+                    
+                    targetelem = $('.activated').attr('id');
+                    if(targetelem != $(this).attr('id')){
+                        flagscroll = true;
+                        // console.log('toggle')
+                    }
+                }
+                if(winWidth < 1471){
+                    if(winWidth < ($(".activated").offset().left+ 30) && flagscroll){
+                        // console.log(pos_elem_category_menu["But_"+$(this).attr('id')]);
+                        // console.log(winWidth);
+                        let left = 0;
+                        $('.mCSB_container').css({left: left}).stop().animate({
+                            left: "-" + pos_elem_category_menu["But_"+$(this).attr('id')] /1.2+"px"
+                        }, 500);
+                        flagscroll = false;
+
+                    }
+                    else if(winWidth > (Number($(".mCSB_container").css("left").slice(0, -2))) && $("#But_"+$(this).attr('id')).hasClass('activated')){
+                        console.log('check'+$(this).attr('id'))
+                        let left = $('.mCSB_container').css('left');
+                        $('.mCSB_container').css({left: left}).stop().animate({
+                            left: "-" + pos_elem_category_menu["But_"+$(this).attr('id')] / 1.2+"px"
+                        }, 500);
+                    }
+                }
+            });
+        })
+        
+
+
+
+
+        
+
+    });
+
+   
+
+</script>
+
+</body>
+</html>
